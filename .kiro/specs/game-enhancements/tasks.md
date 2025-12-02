@@ -1,0 +1,71 @@
+# Implementation Plan
+
+- [x] 1. Implement score persistence system
+  - Create ScoreManager module with LocalStorage integration
+  - Implement save, load, and high score comparison functions
+  - Add error handling for corrupted data and quota exceeded errors
+  - Integrate score saving when game completes (GAME_COMPLETE state)
+  - Load and display high scores on planet selection screen
+  - Update score display to show both current and high scores
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4_
+- [x] 1.1 Write property test for score save round-trip
+  - **Property 1: Score save round-trip**
+  - **Validates: Requirements 1.1, 1.5**
+- [x] 1.2 Write property test for high score comparison
+  - **Property 2: High score comparison correctness**
+  - **Validates: Requirements 1.2**
+- [x] 1.3 Write property test for high score update persistence
+  - **Property 3: High score update persistence**
+  - **Validates: Requirements 1.3**
+- [x] 1.4 Write property test for corrupted data resilience
+  - **Property 4: Corrupted data resilience**
+  - **Validates: Requirements 1.4**
+- [x] 1.5 Write property test for stroke count display
+  - **Property 5: Stroke count display inclusion**
+  - **Validates: Requirements 2.1**
+- [x] 1.6 Write property test for high score display
+  - **Property 6: High score display inclusion**
+  - **Validates: Requirements 2.2**
+
+- [x] 2. Implement cloud animation system
+  - Create VisualEffects module for managing visual effects
+  - Implement cloud data structure and initialization (5 clouds with random positions)
+  - Add cloud update logic with horizontal scrolling and boundary wrapping
+  - Integrate cloud rendering into render pipeline (background layer, before ground)
+  - Use semi-transparent white/gray colors for clouds
+  - Ensure clouds scroll continuously across all game states
+  - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
+- [ ]* 2.1 Write property test for cloud rendering completeness
+  - **Property 7: Cloud rendering completeness**
+  - **Validates: Requirements 3.1**
+- [ ]* 2.2 Write property test for cloud position updates
+  - **Property 8: Cloud position update**
+  - **Validates: Requirements 3.2**
+- [ ]* 2.3 Write property test for cloud wrapping
+  - **Property 9: Cloud wrapping boundary**
+  - **Validates: Requirements 3.3**
+- [ ]* 2.4 Write property test for cloud color validity
+  - **Property 10: Cloud color validity**
+  - **Validates: Requirements 3.4**
+
+- [x] 3. Implement confetti celebration system
+  - Add confetti particle data structure and management to VisualEffects module
+  - Implement confetti trigger function that creates 50-100 particles
+  - Add confetti update logic with physics (gravity, velocity, rotation)
+  - Implement confetti rendering with Kiro brand colors (purple-500, purple-400, purple-300, white)
+  - Add particle lifetime tracking and cleanup
+  - Integrate confetti trigger when new high score is achieved
+  - Ensure confetti renders in foreground layer without obstructing score display
+  - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
+- [x] 3.1 Write property test for confetti activation
+  - **Property 11: Confetti activation on high score**
+  - **Validates: Requirements 4.1**
+- [ ]* 3.2 Write property test for confetti particle physics
+  - **Property 12: Confetti particle physics**
+  - **Validates: Requirements 4.2**
+- [ ]* 3.3 Write property test for confetti color validity
+  - **Property 13: Confetti color validity**
+  - **Validates: Requirements 4.3**
+- [x] 3.4 Write property test for confetti cleanup
+  - **Property 14: Confetti cleanup**
+  - **Validates: Requirements 4.4**

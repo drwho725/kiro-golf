@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiro Golf - Planetary Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="1200" height="700"></canvas>
+    <div id="ui-overlay">
+      <div id="score-display">
+        <div class="score-item">Hole: <span id="current-hole">1</span>/3</div>
+        <div class="score-item">Strokes: <span id="current-strokes">0</span></div>
+        <div class="score-item">Total: <span id="total-strokes">0</span></div>
+        <div class="score-item" id="high-score-display" style="display: none;">
+          Best: <span id="high-score">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
